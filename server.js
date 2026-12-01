@@ -46,7 +46,7 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-app.use(express.static(here));
-app.get("*path", (_req, res) => res.sendFile(path.join(here, "index.html")));
+app.use(express.static(path.join(here, "public")));
+app.get("*path", (_req, res) => res.sendFile(path.join(here, "public", "index.html")));
 
 app.listen(port, () => console.log(`NIKHIL AI server listening on port ${port}`));
