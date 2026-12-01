@@ -42,3 +42,19 @@ Image understanding, PDF processing, web search, voice assistant, accounts, and 
 
 ## Privacy and security
 Never commit secrets or private user data. The backend has basic per-IP rate limiting, but a public production deployment should add stronger abuse protection, user authentication, usage limits, and monitoring before broad release.
+
+
+## Deploy on Vercel (Android-friendly)
+
+1. Open https://vercel.com/ in Chrome and choose **Sign Up / Continue with GitHub**.
+2. Authorize Vercel to access the `panthhema-lab/NIKHIL-AI` repository.
+3. In the Vercel dashboard choose **Add New → Project**, then **Import** `NIKHIL-AI`.
+4. Keep the project root as `./`. Use the detected Node.js setup; the start command is `npm start`. Do not add a static output directory.
+5. Before or after the first deployment, open **Project → Settings → Environment Variables** and add:
+   - Name: `OPENAI_API_KEY`
+   - Value: your private OpenAI API key
+   - Environment: Production (also select Preview if you want preview deployments)
+6. Optionally add `OPENAI_MODEL` with a model enabled for your API account. Save, then go to **Deployments** and redeploy so the new environment variable is included.
+7. Open the generated `*.vercel.app` HTTPS URL and test the chat.
+
+Keep the API key private: enter it only in Vercel Environment Variables. Do not send it in this chat or commit it to GitHub. Vercel Hobby is free for personal, non-commercial projects within its usage limits. OpenAI API usage is billed separately and is not included with ChatGPT subscriptions.
