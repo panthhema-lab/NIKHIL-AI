@@ -7,9 +7,9 @@
 </style></head>
 <body><header><div class="logo">N</div><div><h1>NIKHIL AI</h1><small>Online AI assistant</small></div></header>
 <main><section class="welcome" id="welcome"><h2>How can I help you?</h2><p>Namaste! Main NIKHIL AI hoon. Hindi ya English mein baat shuru karein.</p><div class="chips"><span>Study assistant</span><span>Math solver</span><span>Code help</span><span>Gaming tips</span></div></section><section id="messages" aria-live="polite"></section></main>
-<div class="composer-wrap"><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Message NIKHIL AI…" aria-label="Message"></textarea><button id="send" type="submit">Send</button></form><p class="hint" id="hint">Connect the hosted backend to start chatting.</p></div>
+<div class="composer-wrap"><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Message NIKHIL AI…" aria-label="Message"></textarea><button id="mic" type="button" aria-label="Speak" title="Voice input">🎙</button><button id="send" type="submit">Send</button></form><p class="hint" id="hint">Connect the hosted backend to start chatting.</p></div>
 <script>
-const form=document.getElementById('chatForm'),input=document.getElementById('prompt'),messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),send=document.getElementById('send'),hint=document.getElementById('hint');
+const form=document.getElementById('chatForm'),input=document.getElementById('prompt'),messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),send=document.getElementById('send'),mic=document.getElementById('mic'),hint=document.getElementById('hint');
 const history=[];
 function addMessage(text,role){const el=document.createElement('div');el.className='message '+role;el.textContent=text;messages.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'});}
 form.addEventListener('submit',async e=>{e.preventDefault();const value=input.value.trim();if(!value||send.disabled)return;welcome.hidden=true;addMessage(value,'user');input.value='';input.style.height='auto';send.disabled=true;send.textContent='…';hint.textContent='NIKHIL AI is thinking…';
@@ -17,5 +17,8 @@ try{const response=await fetch('./api/chat',{method:'POST',headers:{'Content-Typ
 catch(err){addMessage(err.message+' If you have not deployed the backend yet, follow the setup steps in README.','assistant');hint.textContent='Backend connection needed';}
 finally{send.disabled=false;send.textContent='Send';input.focus();}});
 input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,140)+'px';});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){const recognition=new SpeechRecognition();recognition.lang='hi-IN';recognition.interimResults=false;recognition.maxAlternatives=1;mic.addEventListener('click',()=>{try{recognition.start();hint.textContent='Listening… Hindi/English boliye';}catch(_){hint.textContent='Microphone is already listening';}});recognition.onresult=e=>{input.value+=(input.value?' ':'')+e.results[0][0].transcript;input.dispatchEvent(new Event('input'));input.focus();hint.textContent='Voice text added · Send to chat';};recognition.onerror=()=>{hint.textContent='Voice input failed. Allow microphone permission and try again.';};recognition.onend=()=>{if(hint.textContent==='Listening… Hindi/English boliye')hint.textContent='NIKHIL AI · Online';};}else{mic.disabled=true;mic.title='Voice input is not supported by this browser';}
+
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
